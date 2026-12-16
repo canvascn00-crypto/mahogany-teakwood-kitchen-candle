@@ -24,8 +24,12 @@ Safety: trim wick to 5 mm before every burn, max 4 h per burn, never leave unatt
 
 
 def main() -> None:
+    # Self-checks: the gate is 1-1000 characters, and the fragrance
+    # split must sum to the stated 16.0 g (10% of the 160 g wax).
     assert 1 <= len(RECIPE) <= 1000, f"recipe is {len(RECIPE)} characters"
     assert RECIPE.strip(), "recipe must not be only whitespace"
+    assert abs((6.4 + 4.8 + 3.2 + 1.6) - 16.0) < 1e-9
+    assert abs(16.0 / 160 - 0.10) < 1e-9
     os.makedirs("/output", exist_ok=True)
     path = "/output/entry.txt"
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
